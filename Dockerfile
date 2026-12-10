@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.12-slim-trixie AS build
+FROM python:3.13-slim-trixie AS build
 COPY --from=ghcr.io/astral-sh/uv:0.11.21 /uv /bin/uv
 
 ENV UV_COMPILE_BYTECODE=1 \
@@ -13,7 +13,7 @@ COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable
 
 
-FROM python:3.12-slim-trixie
+FROM python:3.13-slim-trixie
 
 RUN useradd --system --uid 1000 --home-dir /data paperless-sources \
     && mkdir -p /data /config \
